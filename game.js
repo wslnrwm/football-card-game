@@ -801,7 +801,6 @@ function renderCardHTML(card) {
   }
   let tag = '';
   if (card.version === 'prime') tag = '<div class="card-version-tag prime">巅峰版</div>';
-  else if (card.version === 'special') tag = '<div class="card-version-tag special">特别版</div>';
   else if (card.is_legend) tag = '<div class="card-version-tag legend">传奇</div>';
 
   const ageStr = card.is_legend || !card.age ? '' : ` · ${card.age}岁`;
@@ -810,10 +809,9 @@ function renderCardHTML(card) {
     'card-' + card.rarity.toLowerCase(),
     card.is_legend ? 'is-legend' : '',
     card.version === 'prime' ? 'is-prime' : '',
-    card.version === 'special' ? 'is-special' : '',
   ].filter(Boolean).join(' ');
 
-  const seasonBand = card.version === 'prime' || card.version === 'special'
+  const seasonBand = card.version === 'prime'
     ? `<div class="season-band">⭐ ${card.season || card.prime_year || '巅峰'} 赛季</div>`
     : (card.is_legend ? `<div class="season-band legend-band">👑 传奇生涯</div>` : '');
 
@@ -910,8 +908,7 @@ function renderCollection() {
     const img = card.image ? `players/images/${card.image}` : '';
     const ph = card.is_legend ? '👑' : '⚽';
     const fav = state.favorited.includes(card.id) ? '❤️ ' : '';
-    const badge = card.version === 'prime' ? `<span class="mini-tag prime">${card.season}</span>`
-                : card.version === 'special' ? `<span class="mini-tag special">特</span>` : '';
+    const badge = card.version === 'prime' ? `<span class="mini-tag prime">${card.season}</span>` : '';
     return `
       <div class="mini-card border-${card.rarity.toLowerCase()} ${card.is_legend ? 'is-legend' : ''} ${card.version === 'prime' ? 'is-prime' : ''}" data-i="${i}">
         <div class="mini-img-wrap">
@@ -956,7 +953,6 @@ const TROPHY_CHAINS = [
   { id: 'position', name: '位置全通',   icon: '⚽', stages: [4],                 type: 'positions',    req: '集齐前锋、中场、后卫、门将四个位置' },
   { id: 'high',     name: '巨星猎手',   icon: '💎', stages: [1, 10, 50],         type: 'highoverall',  req: '获得 {n} 张总评 90+ 的卡牌' },
   { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 20, 100],        type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
-  { id: 'special',  name: '特别收藏',   icon: '✨', stages: [1, 10],             type: 'special',      req: '获得 {n} 张特别版卡牌' },
   { id: 'nofate',   name: '非酋附体',   icon: '😅', stages: [8, 16, 24],         type: 'nstreak',      req: '连续 {n} 抽全部为 N 卡' },
 ];
 
@@ -976,7 +972,6 @@ function trophyProgress(chain, owned) {
     case 'positions': return new Set(owned.map(c => (c.position || '?')[0])).size;
     case 'highoverall': return owned.filter(c => c.overall >= 90).length;
     case 'prime': return owned.filter(c => c.version === 'prime').length;
-    case 'special': return owned.filter(c => c.version === 'special').length;
     case 'nstreak': return state.maxNStreak;
     default: return 0;
   }

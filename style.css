@@ -354,7 +354,6 @@ header {
   background: rgba(0,0,0,0.6);
 }
 .card-version-tag.prime { color: #44ff88; }
-.card-version-tag.special { color: #ff88ff; }
 .card-version-tag.legend { color: #ffd700; }
 
 /* 卡片操作按钮 */
@@ -891,7 +890,6 @@ header {
   line-height: 11px;
 }
 .mini-tag.prime { background: linear-gradient(90deg,#00e0ff,#7a5cff); color: #041018; }
-.mini-tag.special { background: linear-gradient(90deg,#ff4ecd,#ffd166); color: #1a000f; }
 .mini-tag.legend { background: linear-gradient(90deg,#ffd700,#ff8c00); color: #1a1200; }
 .mini-card.is-legend {
   box-shadow: 0 0 12px rgba(255,196,0,0.9), 0 0 22px rgba(255,140,0,0.45);
@@ -1044,7 +1042,7 @@ header {
   outline: 1px solid rgba(0,224,255,0.6);
   outline-offset: 2px;
 }
-.is-prime::before, .is-special::before {
+.is-prime::before {
   content: '';
   position: absolute;
   inset: -5px;
@@ -1059,7 +1057,7 @@ header {
   from { opacity: 0.45; transform: scale(0.99); }
   to   { opacity: 0.95; transform: scale(1.02); }
 }
-.is-prime .card-info, .is-special .card-info { position: relative; z-index: 7; }
+.is-prime .card-info { position: relative; z-index: 7; }
 
 /* 赛季飘带 */
 .season-band {
