@@ -903,8 +903,8 @@ function renderCollection() {
     } else if (currentFilter === 'legend') {
       if (!c.is_legend) return false;
     } else if (currentFilter === 'UR') {
-      // 巅峰卡虽为 UR 品质，但只在「巅峰版」分类中展示
-      if (c.rarity !== 'UR' || c.version === 'prime') return false;
+      // 巅峰卡与传奇卡虽为 UR 品质，但只在各自分类中展示
+      if (c.rarity !== 'UR' || c.version === 'prime' || c.is_legend) return false;
     } else if (currentFilter !== 'all' && c.rarity !== currentFilter) return false;
     if (fl !== 'all' && c.league !== fl) return false;
     if (fn !== 'all' && c.nationality !== fn) return false;
@@ -965,7 +965,7 @@ const TROPHY_CHAINS = [
   { id: 'league',   name: '联赛通',     icon: '🏆', stages: [3, 5],              type: 'leagues',      req: '收集 {n} 个不同联赛的球员' },
   { id: 'position', name: '位置全通',   icon: '⚽', stages: [4],                 type: 'positions',    req: '集齐前锋、中场、后卫、门将四个位置' },
   { id: 'high',     name: '巨星猎手',   icon: '💎', stages: [1, 10, 50],         type: 'highoverall',  req: '获得 {n} 张总评 90+ 的卡牌' },
-  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 10, 20],         type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
+  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 20, 100],        type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
   { id: 'nofate',   name: '非酋附体',   icon: '😅', stages: [8, 16, 24],         type: 'nstreak',      req: '连续 {n} 抽全部为 N 卡' },
 ];
 
