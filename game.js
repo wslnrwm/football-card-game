@@ -902,7 +902,8 @@ function renderCollection() {
     if (currentFilter === 'fav') {
       if (!state.favorited.includes(c.id)) return false;
     } else if (currentFilter === 'prime') {
-      if (c.version !== 'prime') return false;
+      // 巅峰版分类只放 27 张精英巅峰卡
+      if (!c.elite) return false;
     } else if (currentFilter === 'legend') {
       if (!c.is_legend) return false;
     } else if (currentFilter === 'UR') {
