@@ -59,6 +59,13 @@ window.PLAYERS.forEach(p => {
   p.rarity = o >= 88 ? 'UR' : o >= 85 ? 'SSR' : o >= 80 ? 'SR' : o >= 72 ? 'R' : 'N';
 });
 
+// 传奇球员照片（来自 Wikimedia Commons）
+if (window.LEGEND_IMAGES) {
+  window.PLAYERS.forEach(p => {
+    if (p.is_legend && window.LEGEND_IMAGES[p.id]) p.image = window.LEGEND_IMAGES[p.id];
+  });
+}
+
 let CARD_MAP = new Map();
 let COLLECTION_VIEW = [];
 let currentFilter = 'all';
