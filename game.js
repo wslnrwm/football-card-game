@@ -185,6 +185,9 @@ function loadState() {
     state.inventory = Object.assign({ basic: 0, top: 0, legend: 0, mixed: 0, league: {}, nation: {} }, saved.inventory || {});
     state.claims = Object.assign({ basic: 0, top: 0 }, saved.claims || {});
     state.charges = Object.assign({ basic: 2, top: 2 }, saved.charges || {});
+    // 清理已从卡池移除的旧卡 id，避免图鉴数量虚高
+    state.collected = (state.collected || []).filter(id => CARD_MAP.has(String(id)));
+    state.favorited = (state.favorited || []).filter(id => CARD_MAP.has(String(id)));
   } catch (e) {}
 }
 
@@ -959,7 +962,7 @@ const TROPHY_CHAINS = [
   { id: 'league',   name: '联赛通',     icon: '🏆', stages: [3, 5],              type: 'leagues',      req: '收集 {n} 个不同联赛的球员' },
   { id: 'position', name: '位置全通',   icon: '⚽', stages: [4],                 type: 'positions',    req: '集齐前锋、中场、后卫、门将四个位置' },
   { id: 'high',     name: '巨星猎手',   icon: '💎', stages: [1, 10, 50],         type: 'highoverall',  req: '获得 {n} 张总评 90+ 的卡牌' },
-  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 20, 100],        type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
+  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 10, 20],         type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
   { id: 'nofate',   name: '非酋附体',   icon: '😅', stages: [8, 16, 24],         type: 'nstreak',      req: '连续 {n} 抽全部为 N 卡' },
 ];
 
