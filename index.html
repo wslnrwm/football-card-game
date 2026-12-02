@@ -8,6 +8,13 @@
 </head>
 <body>
 
+<!-- ============ 启动加载遮罩 ============ -->
+<div id="bootLoading" class="boot-loading">
+  <div class="boot-spinner"></div>
+  <div class="boot-title">正在加载球员数据…</div>
+  <div class="boot-sub">首次进入需下载约 9 MB 卡牌数据，请稍候</div>
+</div>
+
 <!-- ============ 主页 ============ -->
 <div id="page-home" class="page active">
   <header>
@@ -108,6 +115,8 @@
     <button class="filter-btn" data-rarity="SR">SR</button>
     <button class="filter-btn" data-rarity="SSR">SSR</button>
     <button class="filter-btn" data-rarity="UR">UR</button>
+    <button class="filter-btn" data-rarity="prime">📈 巅峰版</button>
+    <button class="filter-btn" data-rarity="legend">👑 传奇</button>
     <button class="filter-btn" data-rarity="fav">⭐ 我的收藏</button>
   </div>
 
@@ -198,8 +207,8 @@
 <!-- ============ 提示 ============ -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="players.js"></script>
-<script src="legends.js"></script>
-<script src="game.js"></script>
+<script src="players.js" defer></script>
+<script src="legends.js" defer></script>
+<script src="game.js" defer></script>
 </body>
 </html>

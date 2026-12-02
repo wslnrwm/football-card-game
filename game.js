@@ -892,6 +892,10 @@ function renderCollection() {
   COLLECTION_VIEW = owned.filter(c => {
     if (currentFilter === 'fav') {
       if (!state.favorited.includes(c.id)) return false;
+    } else if (currentFilter === 'prime') {
+      if (c.version !== 'prime') return false;
+    } else if (currentFilter === 'legend') {
+      if (!c.is_legend) return false;
     } else if (currentFilter !== 'all' && c.rarity !== currentFilter) return false;
     if (fl !== 'all' && c.league !== fl) return false;
     if (fn !== 'all' && c.nationality !== fn) return false;
@@ -1200,5 +1204,12 @@ document.addEventListener('DOMContentLoaded', () => {
     saveState();
     renderPackList();
     showToast('新手礼包：综合卡包 ×10 次，先去抽一波吧！');
+  }
+
+  // 数据与首屏渲染完成，移除启动加载遮罩
+  const boot = document.getElementById('bootLoading');
+  if (boot) {
+    boot.classList.add('hidden');
+    setTimeout(() => boot.remove(), 400);
   }
 });
