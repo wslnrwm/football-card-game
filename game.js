@@ -832,6 +832,9 @@ function renderCardHTML(card) {
        </div>`
     : '';
   const eliteRibbon = card.elite ? '<div class="elite-ribbon">👑 ELITE 巅峰</div>' : '';
+  // 普通巅峰卡若为历史赛季且俱乐部未经核实，则不显示俱乐部，避免展示错误信息
+  const showClub = !(card.version === 'prime' && !card.elite && !card.club_verified
+    && Number(card.season) < 2025);
   return `
     <div class="${cls}">
       <div class="card-shine"></div>
@@ -845,7 +848,7 @@ function renderCardHTML(card) {
       ${seasonBand}
       <div class="card-info">
         <div class="card-name">${card.name}</div>
-        <div class="card-meta"><span>${card.position}</span><span>${clubLabel(card.club)}</span></div>
+        <div class="card-meta"><span>${card.position}</span>${showClub ? `<span>${clubLabel(card.club)}</span>` : ''}</div>
         <div class="card-meta"><span>${nationLabel(card.nationality)}${ageStr}</span></div>
         <div class="card-overall${card.overall >= 85 ? ' high' : ''}">${card.overall}</div>
         ${isGK ? '' : `<div class="card-stats">${stats}</div>`}
