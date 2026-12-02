@@ -14,6 +14,19 @@
   <div class="boot-title">正在加载球员数据…</div>
   <div class="boot-sub">首次进入需下载约 9 MB 卡牌数据，请稍候</div>
 </div>
+<script>
+  (function () {
+    function hideBoot() {
+      var b = document.getElementById('bootLoading');
+      if (!b) return;
+      b.classList.add('hidden');
+      setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 400);
+    }
+    // 数据（players.js）加载完成后立即关闭加载提示
+    window.addEventListener('load', hideBoot);
+    setTimeout(hideBoot, 20000);
+  })();
+</script>
 
 <!-- ============ 主页 ============ -->
 <div id="page-home" class="page active">

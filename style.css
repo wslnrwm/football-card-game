@@ -1085,6 +1085,87 @@ header {
 }
 .is-prime .card-info { position: relative; z-index: 7; }
 
+/* ===== 精英巅峰版（20 张主力巅峰卡）：金蓝双色光环 + 高频流光 ===== */
+.player-card.is-elite {
+  outline: 2px solid rgba(255,215,0,0.9);
+  outline-offset: 2px;
+  box-shadow: 0 0 30px rgba(255,196,0,0.5), 0 0 70px rgba(0,224,255,0.28);
+}
+.player-card.is-elite::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 24px;
+  background: linear-gradient(140deg,
+    rgba(255,215,0,0.95), rgba(0,224,255,0.5), rgba(255,140,0,0.85),
+    rgba(0,224,255,0.5), rgba(255,215,0,0.95));
+  background-size: 320% 320%;
+  filter: blur(12px);
+  z-index: -1;
+  pointer-events: none;
+  animation: eliteAura 2.2s ease-in-out infinite alternate, eliteHue 5s linear infinite;
+}
+.elite-ribbon {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd700, #ff9a3c, #ffd700);
+  background-size: 200% 100%;
+  color: #1a1200;
+  box-shadow: 0 0 14px rgba(255,215,0,0.85);
+  animation: eliteRibbon 1.8s ease-in-out infinite alternate;
+}
+@keyframes eliteRibbon {
+  from { box-shadow: 0 0 8px rgba(255,215,0,0.6); background-position: 0% 50%; }
+  to   { box-shadow: 0 0 20px rgba(255,215,0,1); background-position: 100% 50%; }
+}
+@keyframes eliteAura {
+  from { opacity: 0.55; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1.04); }
+}
+@keyframes eliteHue {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+.player-card.is-elite .card-shine::after {
+  background: linear-gradient(100deg, transparent 28%, rgba(255,245,190,0.95) 50%, transparent 72%);
+  animation: shineSweep 1.5s linear infinite;
+}
+.player-card.is-elite .rarity-badge {
+  box-shadow: 0 0 12px rgba(255,215,0,0.85);
+}
+.card-version-tag.elite {
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  color: #1a1200;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(255,215,0,0.7);
+}
+.season-band.elite-band {
+  background: linear-gradient(90deg, #ffd700, #00e0ff 50%, #ffd700);
+  box-shadow: 0 0 18px rgba(255,215,0,0.75);
+  animation: bandGlow 1.2s ease-in-out infinite alternate;
+}
+.mini-card.is-elite {
+  box-shadow: 0 0 10px rgba(255,215,0,0.9), 0 0 20px rgba(0,224,255,0.5);
+  animation: eliteMiniPulse 2s ease-in-out infinite alternate;
+}
+@keyframes eliteMiniPulse {
+  from { box-shadow: 0 0 8px rgba(255,215,0,0.7), 0 0 16px rgba(0,224,255,0.35); }
+  to   { box-shadow: 0 0 14px rgba(255,215,0,1), 0 0 26px rgba(0,224,255,0.65); }
+}
+.mini-card.is-elite .mini-tag.prime {
+  background: linear-gradient(90deg, #ffd700, #00e0ff);
+  color: #041018;
+}
+
 /* 赛季飘带 */
 .season-band {
   position: relative;

@@ -800,7 +800,7 @@ function renderCardHTML(card) {
     }
   }
   let tag = '';
-  if (card.version === 'prime') tag = '<div class="card-version-tag prime">巅峰版</div>';
+  if (card.version === 'prime') tag = `<div class="card-version-tag prime${card.elite ? ' elite' : ''}">巅峰版</div>`;
   else if (card.is_legend) tag = '<div class="card-version-tag legend">传奇</div>';
 
   const ageStr = card.is_legend || !card.age ? '' : ` · ${card.age}岁`;
@@ -809,10 +809,11 @@ function renderCardHTML(card) {
     'card-' + card.rarity.toLowerCase(),
     card.is_legend ? 'is-legend' : '',
     card.version === 'prime' ? 'is-prime' : '',
+    card.elite ? 'is-elite' : '',
   ].filter(Boolean).join(' ');
 
   const seasonBand = card.version === 'prime'
-    ? `<div class="season-band">⭐ ${card.season || card.prime_year || '巅峰'} 赛季</div>`
+    ? `<div class="season-band${card.elite ? ' elite-band' : ''}">⭐ ${card.season || card.prime_year || '巅峰'} 赛季</div>`
     : (card.is_legend ? `<div class="season-band legend-band">👑 传奇生涯</div>` : '');
 
   const GK_LABELS = { diving: '扑救', handling: '手控', kicking: '开球', positioning: '站位', reflexes: '反应', speed: '速度' };
@@ -827,9 +828,11 @@ function renderCardHTML(card) {
          </div>
        </div>`
     : '';
+  const eliteRibbon = card.elite ? '<div class="elite-ribbon">👑 ELITE 巅峰</div>' : '';
   return `
     <div class="${cls}">
       <div class="card-shine"></div>
+      ${eliteRibbon}
       ${tag}
       <div class="rarity-badge ${card.rarity.toLowerCase()}">${card.rarity}</div>
       <div class="photo-wrap">
@@ -914,7 +917,7 @@ function renderCollection() {
     const fav = state.favorited.includes(card.id) ? '❤️ ' : '';
     const badge = card.version === 'prime' ? `<span class="mini-tag prime">${card.season}</span>` : '';
     return `
-      <div class="mini-card border-${card.rarity.toLowerCase()} ${card.is_legend ? 'is-legend' : ''} ${card.version === 'prime' ? 'is-prime' : ''}" data-i="${i}">
+      <div class="mini-card border-${card.rarity.toLowerCase()} ${card.is_legend ? 'is-legend' : ''} ${card.version === 'prime' ? 'is-prime' : ''} ${card.elite ? 'is-elite' : ''}" data-i="${i}">
         <div class="mini-img-wrap">
           <img class="mini-card-img" src="${img}" alt=""
                onerror="this.style.display='none';this.parentElement.classList.add('noimg');this.parentElement.setAttribute('data-ph','${ph}')">
