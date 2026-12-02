@@ -457,6 +457,13 @@ header {
 }
 .trophy-icon { font-size: 28px; margin-bottom: 4px; }
 .trophy-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.trophy-req {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #9fb0c9;
+  margin-bottom: 4px;
+  min-height: 26px;
+}
 .trophy-desc { font-size: 10px; color: rgba(255,255,255,0.5); }
 .trophy-progress-bar {
   margin-top: 6px;
@@ -872,7 +879,15 @@ header {
 .mini-tag.prime { background: linear-gradient(90deg,#00e0ff,#7a5cff); color: #041018; }
 .mini-tag.special { background: linear-gradient(90deg,#ff4ecd,#ffd166); color: #1a000f; }
 .mini-tag.legend { background: linear-gradient(90deg,#ffd700,#ff8c00); color: #1a1200; }
-.mini-card.is-legend { box-shadow: 0 0 9px rgba(255,196,0,0.75); }
+.mini-card.is-legend {
+  box-shadow: 0 0 12px rgba(255,196,0,0.9), 0 0 22px rgba(255,140,0,0.45);
+  border-color: rgba(255,215,0,0.9) !important;
+  animation: legendPulseSm 2.2s ease-in-out infinite;
+}
+@keyframes legendPulseSm {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,196,0,0.7); }
+  50%      { box-shadow: 0 0 18px rgba(255,196,0,1); }
+}
 .mini-card.is-prime { box-shadow: 0 0 9px rgba(0,224,255,0.75); }
 
 /* ========== v3：SR / SSR / UR 卡面特效 ========== */
@@ -979,6 +994,36 @@ header {
   to { transform: rotate(360deg); }
 }
 .is-legend .card-info { position: relative; z-index: 7; }
+
+/* 传奇强化：皇冠水印 + 金色呼吸边框 + 更快的金色流光 */
+.player-card.is-legend {
+  border-color: rgba(255,215,0,0.85);
+  animation: legendPulse 2.2s ease-in-out infinite;
+}
+@keyframes legendPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255,196,0,0.45), 0 10px 26px rgba(0,0,0,0.55); }
+  50%      { box-shadow: 0 0 30px rgba(255,196,0,0.95), 0 10px 26px rgba(0,0,0,0.55); }
+}
+.player-card.is-legend::after {
+  content: '👑';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 20px;
+  line-height: 1;
+  z-index: 9;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255,196,0,0.95));
+  animation: legendCrown 2.4s ease-in-out infinite;
+}
+@keyframes legendCrown {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+  50%      { transform: translateY(-3px) scale(1.15); opacity: 1; }
+}
+.player-card.is-legend .card-shine::after {
+  background: linear-gradient(100deg, transparent 35%, rgba(255,225,120,0.75) 50%, transparent 65%);
+  animation: shineSweep 2.2s ease-in-out infinite;
+}
 
 /* 巅峰 / 特别：等级特效之上再加青蓝能量边框 */
 .is-prime {

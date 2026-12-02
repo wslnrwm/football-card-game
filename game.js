@@ -8,10 +8,10 @@ const LEGACY_KEYS = ['football-card-game-v2'];
 const RARITY_POINTS = { N: 1, R: 2, SR: 5, SSR: 10, UR: 20 };
 const PROGRESS_PER_LEVEL = 10;
 
-// 免费补给（毫秒）
+// 免费补给（毫秒），最多可存 max 次
 const SUPPLY = {
-  basic: { interval: 5 * 60 * 1000, amount: 10 },
-  top:   { interval: 10 * 60 * 1000, amount: 10 },
+  basic: { interval: 5 * 60 * 1000, amount: 10, max: 2 },
+  top:   { interval: 10 * 60 * 1000, amount: 10, max: 2 },
 };
 
 // 卡池概率
@@ -46,10 +46,18 @@ let state = {
   favorited: [],
   inventory: { basic: 0, top: 0, legend: 0, mixed: 0, league: {}, nation: {} },
   claims: { basic: 0, top: 0 },
+  charges: { basic: 2, top: 2 },
   currentPack: null,
   currentCards: [],
   packIndex: 0,
 };
+
+// 稀有度规则：总评 88 及以上为 UR，传奇球员一律 UR
+window.PLAYERS.forEach(p => {
+  if (p.is_legend) { p.rarity = 'UR'; return; }
+  const o = p.overall;
+  p.rarity = o >= 88 ? 'UR' : o >= 85 ? 'SSR' : o >= 80 ? 'SR' : o >= 72 ? 'R' : 'N';
+});
 
 let CARD_MAP = new Map();
 let COLLECTION_VIEW = [];
@@ -169,6 +177,7 @@ function loadState() {
     Object.assign(state, saved);
     state.inventory = Object.assign({ basic: 0, top: 0, legend: 0, mixed: 0, league: {}, nation: {} }, saved.inventory || {});
     state.claims = Object.assign({ basic: 0, top: 0 }, saved.claims || {});
+    state.charges = Object.assign({ basic: 2, top: 2 }, saved.charges || {});
   } catch (e) {}
 }
 
@@ -611,8 +620,7 @@ function renderCollection() {
     const ph = card.is_legend ? '👑' : '⚽';
     const fav = state.favorited.includes(card.id) ? '❤️ ' : '';
     const badge = card.version === 'prime' ? `<span class="mini-tag prime">${card.season}</span>`
-                : card.version === 'special' ? `<span class="mini-tag special">特</span>`
-                : card.is_legend ? `<span class="mini-tag legend">传</span>` : '';
+                : card.version === 'special' ? `<span class="mini-tag special">特</span>` : '';
     return `
       <div class="mini-card border-${card.rarity.toLowerCase()} ${card.is_legend ? 'is-legend' : ''} ${card.version === 'prime' ? 'is-prime' : ''}" data-i="${i}">
         <div class="mini-img-wrap">
@@ -645,20 +653,20 @@ function showCardDetail(card) {
 
 // ---------- 奖杯（多阶段） ----------
 const TROPHY_CHAINS = [
-  { id: 'draws',    name: '开包次数',   icon: '🎯', stages: [10, 50, 200, 500],  type: 'draws' },
-  { id: 'unique',   name: '图鉴收集',   icon: '📖', stages: [50, 200, 500, 1000], type: 'unique' },
-  { id: 'fav',      name: '收藏家',     icon: '❤️', stages: [10, 50, 100],       type: 'favorites' },
-  { id: 'ssr',      name: 'SSR 猎手',   icon: '🌟', stages: [10, 50, 100],       type: 'ssr' },
-  { id: 'ur',       name: '欧皇降临',   icon: '👑', stages: [1, 5, 20],          type: 'ur' },
-  { id: 'legend',   name: '传奇猎手',   icon: '🔥', stages: [3, 10, 20],         type: 'legends' },
-  { id: 'level',    name: '等级达人',   icon: '🆙', stages: [5, 10, 25, 50],     type: 'level' },
-  { id: 'country',  name: '环游世界',   icon: '🌍', stages: [10, 25, 40],        type: 'countries' },
-  { id: 'league',   name: '联赛通',     icon: '🏆', stages: [3, 5],              type: 'leagues' },
-  { id: 'position', name: '位置全通',   icon: '⚽', stages: [4],                 type: 'positions' },
-  { id: 'high',     name: '巨星猎手',   icon: '💎', stages: [1, 10, 50],         type: 'highoverall' },
-  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 20, 100],        type: 'prime' },
-  { id: 'special',  name: '特别收藏',   icon: '✨', stages: [1, 10],             type: 'special' },
-  { id: 'nofate',   name: '非酋附体',   icon: '😅', stages: [8, 16, 24],         type: 'nstreak' },
+  { id: 'draws',    name: '开包次数',   icon: '🎯', stages: [10, 50, 200, 500],  type: 'draws',        req: '累计开包 {n} 次' },
+  { id: 'unique',   name: '图鉴收集',   icon: '📖', stages: [50, 200, 500, 1000], type: 'unique',      req: '图鉴收录 {n} 张不同卡牌' },
+  { id: 'fav',      name: '收藏家',     icon: '❤️', stages: [10, 50, 100],       type: 'favorites',    req: '收藏（❤️）{n} 张卡牌' },
+  { id: 'ssr',      name: 'SSR 猎手',   icon: '🌟', stages: [10, 50, 100],       type: 'ssr',          req: '获得 {n} 张 SSR 及以上卡牌' },
+  { id: 'ur',       name: '欧皇降临',   icon: '👑', stages: [1, 5, 20],          type: 'ur',           req: '获得 {n} 张 UR 卡牌' },
+  { id: 'legend',   name: '传奇猎手',   icon: '🔥', stages: [3, 10, 20],         type: 'legends',      req: '集齐 {n} 位传奇球员' },
+  { id: 'level',    name: '等级达人',   icon: '🆙', stages: [5, 10, 25, 50],     type: 'level',        req: '等级达到 Lv{n}' },
+  { id: 'country',  name: '环游世界',   icon: '🌍', stages: [10, 25, 40],        type: 'countries',    req: '收集 {n} 个不同国籍的球员' },
+  { id: 'league',   name: '联赛通',     icon: '🏆', stages: [3, 5],              type: 'leagues',      req: '收集 {n} 个不同联赛的球员' },
+  { id: 'position', name: '位置全通',   icon: '⚽', stages: [4],                 type: 'positions',    req: '集齐前锋、中场、后卫、门将四个位置' },
+  { id: 'high',     name: '巨星猎手',   icon: '💎', stages: [1, 10, 50],         type: 'highoverall',  req: '获得 {n} 张总评 90+ 的卡牌' },
+  { id: 'prime',    name: '巅峰收藏',   icon: '📈', stages: [1, 20, 100],        type: 'prime',        req: '获得 {n} 张巅峰赛季版卡牌' },
+  { id: 'special',  name: '特别收藏',   icon: '✨', stages: [1, 10],             type: 'special',      req: '获得 {n} 张特别版卡牌' },
+  { id: 'nofate',   name: '非酋附体',   icon: '😅', stages: [8, 16, 24],         type: 'nstreak',      req: '连续 {n} 抽全部为 N 卡' },
 ];
 
 const STAGE_NUM = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
@@ -702,6 +710,7 @@ function renderTrophies() {
     const pct = next ? Math.min(100, prog / next * 100) : 100;
     const displayProgress = next ? `${prog}/${next}` : `${prog}/${last}`;
     const isMaxed = !next;
+    const reqText = (chain.req || '').replace('{n}', next || last);
 
     return `
       <div class="trophy ${idx > 0 ? 'achieved' : ''} ${isMaxed ? 'maxed' : ''}">
@@ -710,6 +719,7 @@ function renderTrophies() {
           <span class="trophy-stages">${idx}/${chain.stages.length}</span>
         </div>
         <div class="trophy-name">${chain.name}${stageName}</div>
+        <div class="trophy-req">达成条件：${reqText}</div>
         <div class="trophy-desc">${displayProgress}${isMaxed ? ' · 已满级' : ''}</div>
         <div class="trophy-progress-bar"><div class="trophy-progress-fill" style="width:${pct}%"></div></div>
       </div>`;
@@ -728,21 +738,34 @@ function fmtCountdown(ms) {
   return `${m}:${String(r).padStart(2, '0')}`;
 }
 
+// 结算补给存储：离线/等待期间按间隔累积，最多存 SUPPLY[key].max 次
+function syncSupply(key, now = Date.now()) {
+  const cfg = SUPPLY[key];
+  if (typeof state.charges[key] !== 'number') state.charges[key] = cfg.max;
+  if (!state.claims[key]) state.claims[key] = now;
+  if (state.charges[key] >= cfg.max) { state.claims[key] = now; return; }
+  const gained = Math.floor((now - state.claims[key]) / cfg.interval);
+  if (gained <= 0) return;
+  state.charges[key] = Math.min(cfg.max, state.charges[key] + gained);
+  state.claims[key] = state.charges[key] >= cfg.max ? now : state.claims[key] + gained * cfg.interval;
+}
+
 function renderMarket() {
   let anyReady = false;
   for (const key of ['basic', 'top']) {
     const btn = document.getElementById(key === 'basic' ? 'claimBasic' : 'claimTop');
     if (!btn) continue;
-    const last = state.claims[key] || 0;
-    const left = SUPPLY[key].interval - (Date.now() - last);
-    if (left <= 0) {
+    syncSupply(key);
+    const charges = state.charges[key];
+    if (charges > 0) {
       anyReady = true;
       btn.disabled = false;
-      btn.textContent = '领取 ×10';
+      btn.textContent = charges > 1 ? `领取 ×10（可领 ${charges} 次）` : '领取 ×10';
       btn.classList.add('ready');
     } else {
+      const left = SUPPLY[key].interval - (Date.now() - (state.claims[key] || 0));
       btn.disabled = true;
-      btn.textContent = fmtCountdown(left);
+      btn.textContent = fmtCountdown(left) + ' 后 +1';
       btn.classList.remove('ready');
     }
   }
@@ -753,9 +776,11 @@ function renderMarket() {
 }
 
 function claimSupply(key) {
-  const last = state.claims[key] || 0;
-  if (Date.now() - last < SUPPLY[key].interval) return;
-  state.claims[key] = Date.now();
+  syncSupply(key);
+  if (state.charges[key] <= 0) return;
+  const wasFull = state.charges[key] >= SUPPLY[key].max;
+  state.charges[key] -= 1;
+  if (wasFull) state.claims[key] = Date.now();
   addPack(key, SUPPLY[key].amount);
   saveState();
   renderMarket();
