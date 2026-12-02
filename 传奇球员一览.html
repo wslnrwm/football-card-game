@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>传奇球员一览 · 30 位</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #2a1f10 0%, #0d1117 55%, #070a0f 100%);
+  color:#e9edf5; min-height:100vh; padding: 28px 18px 60px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; }
+header { text-align:center; margin-bottom: 26px; }
+h1 {
+  font-size: 28px; letter-spacing: 2px;
+  background: linear-gradient(92deg, #ffe9a8, #f6c94a 45%, #b8860b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { margin-top: 8px; font-size: 13px; color:#8b95a7; }
+.grid {
+  display:grid; gap:14px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.card {
+  position: relative; padding: 16px 14px 14px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #1b2230 0%, #131923 100%);
+  border: 1px solid rgba(246,201,74,0.35);
+  box-shadow: 0 0 0 1px rgba(246,201,74,0.06), 0 8px 22px rgba(0,0,0,0.45);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 0 18px rgba(246,201,74,0.35), 0 14px 30px rgba(0,0,0,0.55); }
+.rank {
+  position:absolute; top:10px; right:12px; font-size:12px; font-weight:700;
+  color:#0d1117; background: linear-gradient(135deg,#ffe9a8,#e0a800);
+  padding:2px 8px; border-radius: 999px;
+}
+.crown { font-size: 26px; line-height:1; margin-bottom:8px; filter: drop-shadow(0 0 8px rgba(246,201,74,.7)); }
+.name { font-size: 19px; font-weight: 800; letter-spacing: .5px; }
+.en { font-size: 11px; color:#8b95a7; margin-top:2px; }
+.meta { font-size: 12px; color:#aab4c5; margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 6px; }
+.pos { color:#f6c94a; font-weight:700; }
+.sep { color:#4a5468; }
+.ovr {
+  margin-top: 10px; font-size: 40px; font-weight: 900; line-height:1;
+  color:#f6c94a; display:flex; align-items:baseline; gap:8px;
+  text-shadow: 0 0 18px rgba(246,201,74,.45);
+}
+.ovr-l { font-size: 11px; font-weight:600; color:#8b95a7; text-shadow:none; }
+.stats { margin-top: 12px; display:flex; flex-direction:column; gap:6px; }
+.st { display:flex; align-items:center; gap:8px; font-size:11.5px; }
+.st-l { width: 30px; color:#8b95a7; flex:none; }
+.st-v { width: 24px; text-align:right; font-weight:700; color:#dfe6f2; flex:none; }
+.st-bar { flex:1; height:5px; border-radius:3px; background:#222a38; overflow:hidden; }
+.st-bar i { display:block; height:100%; border-radius:3px; background: linear-gradient(90deg,#c99b16,#f6c94a); }
+.talent {
+  margin-top: 12px; font-size: 11.5px; color:#cdd5e3;
+  border-top: 1px solid rgba(255,255,255,.07); padding-top: 8px;
+}
+.talent b { color:#7fe0a8; }
+footer { text-align:center; margin-top: 26px; font-size:12px; color:#5f6a7d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👑 传奇球员一览</h1>
+    <div class="sub">共 30 位 · 按总评降序 · 传奇卡包与混合卡包可获得</div>
+  </header>
+  <div class="grid">
+<div class="card">
+    <div class="rank">#1</div>
+    <div class="crown">👑</div>
+    <div class="name">贝利</div>
+    <div class="en">Pelé</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>桑托斯</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">99<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">98</span><span class="st-bar"><i style="width:98%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">45</span><span class="st-bar"><i style="width:45%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#2</div>
+    <div class="crown">👑</div>
+    <div class="name">迭戈·马拉多纳</div>
+    <div class="en">Diego Maradona</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>那不勒斯</span>
+      <span class="sep">·</span>
+      <span>阿根廷</span>
+    </div>
+    <div class="ovr">97<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">94</span><span class="st-bar"><i style="width:94%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">99</span><span class="st-bar"><i style="width:99%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">38</span><span class="st-bar"><i style="width:38%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">68</span><span class="st-bar"><i style="width:68%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#3</div>
+    <div class="crown">👑</div>
+    <div class="name">齐达内</div>
+    <div class="en">Zinedine Zidane</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>法国</span>
+    </div>
+    <div class="ovr">97<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">97</span><span class="st-bar"><i style="width:97%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">45</span><span class="st-bar"><i style="width:45%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#4</div>
+    <div class="crown">👑</div>
+    <div class="name">约翰·克鲁伊夫</div>
+    <div class="en">Johan Cruyff</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>荷兰</span>
+    </div>
+    <div class="ovr">96<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">42</span><span class="st-bar"><i style="width:42%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+    </div>
+    <div class="talent">传球天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#5</div>
+    <div class="crown">👑</div>
+    <div class="name">阿尔弗雷多·迪·斯蒂法诺</div>
+    <div class="en">Alfredo Di Stéfano</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>西班牙</span>
+    </div>
+    <div class="ovr">96<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">94</span><span class="st-bar"><i style="width:94%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">48</span><span class="st-bar"><i style="width:48%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#6</div>
+    <div class="crown">👑</div>
+    <div class="name">罗纳尔多</div>
+    <div class="en">Ronaldo Nazário</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">96<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">98</span><span class="st-bar"><i style="width:98%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">35</span><span class="st-bar"><i style="width:35%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#7</div>
+    <div class="crown">👑</div>
+    <div class="name">尤西比奥</div>
+    <div class="en">Eusébio</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>本菲卡</span>
+      <span class="sep">·</span>
+      <span>葡萄牙</span>
+    </div>
+    <div class="ovr">95<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">80</span><span class="st-bar"><i style="width:80%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">42</span><span class="st-bar"><i style="width:42%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#8</div>
+    <div class="crown">👑</div>
+    <div class="name">罗纳尔迪尼奥</div>
+    <div class="en">Ronaldinho</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">95<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">98</span><span class="st-bar"><i style="width:98%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">38</span><span class="st-bar"><i style="width:38%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#9</div>
+    <div class="crown">👑</div>
+    <div class="name">弗朗茨·贝肯鲍尔</div>
+    <div class="en">Franz Beckenbauer</div>
+    <div class="meta">
+      <span class="pos">中后卫</span>
+      <span class="sep">·</span>
+      <span>拜仁慕尼黑</span>
+      <span class="sep">·</span>
+      <span>德国</span>
+    </div>
+    <div class="ovr">94<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">70</span><span class="st-bar"><i style="width:70%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">55</span><span class="st-bar"><i style="width:55%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+    </div>
+    <div class="talent">防守天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#10</div>
+    <div class="crown">👑</div>
+    <div class="name">马尔科·范巴斯滕</div>
+    <div class="en">Marco van Basten</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>AC米兰</span>
+      <span class="sep">·</span>
+      <span>荷兰</span>
+    </div>
+    <div class="ovr">94<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">40</span><span class="st-bar"><i style="width:40%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#11</div>
+    <div class="crown">👑</div>
+    <div class="name">保罗·马尔蒂尼</div>
+    <div class="en">Paolo Maldini</div>
+    <div class="meta">
+      <span class="pos">中后卫</span>
+      <span class="sep">·</span>
+      <span>AC米兰</span>
+      <span class="sep">·</span>
+      <span>意大利</span>
+    </div>
+    <div class="ovr">93<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">50</span><span class="st-bar"><i style="width:50%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">70</span><span class="st-bar"><i style="width:70%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+    </div>
+    <div class="talent">防守天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#12</div>
+    <div class="crown">👑</div>
+    <div class="name">蒂埃里·亨利</div>
+    <div class="en">Thierry Henry</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>阿森纳</span>
+      <span class="sep">·</span>
+      <span>法国</span>
+    </div>
+    <div class="ovr">93<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">80</span><span class="st-bar"><i style="width:80%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">42</span><span class="st-bar"><i style="width:42%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#13</div>
+    <div class="crown">👑</div>
+    <div class="name">安德烈斯·伊涅斯塔</div>
+    <div class="en">Andrés Iniesta</div>
+    <div class="meta">
+      <span class="pos">中场</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>西班牙</span>
+    </div>
+    <div class="ovr">92<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">94</span><span class="st-bar"><i style="width:94%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">48</span><span class="st-bar"><i style="width:48%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">65</span><span class="st-bar"><i style="width:65%"></i></span></div>
+    </div>
+    <div class="talent">传球天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#14</div>
+    <div class="crown">👑</div>
+    <div class="name">罗伯特·巴乔</div>
+    <div class="en">Roberto Baggio</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>尤文图斯</span>
+      <span class="sep">·</span>
+      <span>意大利</span>
+    </div>
+    <div class="ovr">92<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">91</span><span class="st-bar"><i style="width:91%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">45</span><span class="st-bar"><i style="width:45%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#15</div>
+    <div class="crown">👑</div>
+    <div class="name">范尼斯特鲁伊</div>
+    <div class="en">Ruud van Nistelrooy</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>曼联</span>
+      <span class="sep">·</span>
+      <span>荷兰</span>
+    </div>
+    <div class="ovr">92<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">94</span><span class="st-bar"><i style="width:94%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">80</span><span class="st-bar"><i style="width:80%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">38</span><span class="st-bar"><i style="width:38%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#16</div>
+    <div class="crown">👑</div>
+    <div class="name">里瓦尔多</div>
+    <div class="en">Rivaldo</div>
+    <div class="meta">
+      <span class="pos">前腰</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">92<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">42</span><span class="st-bar"><i style="width:42%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#17</div>
+    <div class="crown">👑</div>
+    <div class="name">罗马里奥</div>
+    <div class="en">Romário</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">92<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">94</span><span class="st-bar"><i style="width:94%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">35</span><span class="st-bar"><i style="width:35%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#18</div>
+    <div class="crown">👑</div>
+    <div class="name">哈维</div>
+    <div class="en">Xavi Hernández</div>
+    <div class="meta">
+      <span class="pos">中场</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>西班牙</span>
+    </div>
+    <div class="ovr">91<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">65</span><span class="st-bar"><i style="width:65%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">98</span><span class="st-bar"><i style="width:98%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">50</span><span class="st-bar"><i style="width:50%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">68</span><span class="st-bar"><i style="width:68%"></i></span></div>
+    </div>
+    <div class="talent">传球天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#19</div>
+    <div class="crown">👑</div>
+    <div class="name">乌戈·桑切斯</div>
+    <div class="en">Hugo Sánchez</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>墨西哥</span>
+    </div>
+    <div class="ovr">91<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">38</span><span class="st-bar"><i style="width:38%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#20</div>
+    <div class="crown">👑</div>
+    <div class="name">阿兰·希勒</div>
+    <div class="en">Alan Shearer</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>纽卡斯尔</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">91<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">40</span><span class="st-bar"><i style="width:40%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#21</div>
+    <div class="crown">👑</div>
+    <div class="name">加雷斯·贝尔</div>
+    <div class="en">Gareth Bale</div>
+    <div class="meta">
+      <span class="pos">左边锋</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>威尔士</span>
+    </div>
+    <div class="ovr">91<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">38</span><span class="st-bar"><i style="width:38%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#22</div>
+    <div class="crown">👑</div>
+    <div class="name">路易斯·菲戈</div>
+    <div class="en">Luís Figo</div>
+    <div class="meta">
+      <span class="pos">右边锋</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>葡萄牙</span>
+    </div>
+    <div class="ovr">91<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">45</span><span class="st-bar"><i style="width:45%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#23</div>
+    <div class="crown">👑</div>
+    <div class="name">埃里克·坎通纳</div>
+    <div class="en">Eric Cantona</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>曼联</span>
+      <span class="sep">·</span>
+      <span>法国</span>
+    </div>
+    <div class="ovr">90<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">42</span><span class="st-bar"><i style="width:42%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+    </div>
+    <div class="talent">盘带天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#24</div>
+    <div class="crown">👑</div>
+    <div class="name">塞尔吉奥·拉莫斯</div>
+    <div class="en">Sergio Ramos</div>
+    <div class="meta">
+      <span class="pos">中后卫</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>西班牙</span>
+    </div>
+    <div class="ovr">90<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">65</span><span class="st-bar"><i style="width:65%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+    </div>
+    <div class="talent">防守天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#25</div>
+    <div class="crown">👑</div>
+    <div class="name">韦恩·鲁尼</div>
+    <div class="en">Wayne Rooney</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>曼联</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">89<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">50</span><span class="st-bar"><i style="width:50%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#26</div>
+    <div class="crown">👑</div>
+    <div class="name">保罗·斯科尔斯</div>
+    <div class="en">Paul Scholes</div>
+    <div class="meta">
+      <span class="pos">中场</span>
+      <span class="sep">·</span>
+      <span>曼联</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">89<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">68</span><span class="st-bar"><i style="width:68%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">90</span><span class="st-bar"><i style="width:90%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">55</span><span class="st-bar"><i style="width:55%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+    </div>
+    <div class="talent">传球天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#27</div>
+    <div class="crown">👑</div>
+    <div class="name">罗伯托·卡洛斯</div>
+    <div class="en">Roberto Carlos</div>
+    <div class="meta">
+      <span class="pos">左后卫</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>巴西</span>
+    </div>
+    <div class="ovr">89<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">96</span><span class="st-bar"><i style="width:96%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">85</span><span class="st-bar"><i style="width:85%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#28</div>
+    <div class="crown">👑</div>
+    <div class="name">大卫·贝克汉姆</div>
+    <div class="en">David Beckham</div>
+    <div class="meta">
+      <span class="pos">右中场</span>
+      <span class="sep">·</span>
+      <span>皇家马德里</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">88<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">95</span><span class="st-bar"><i style="width:95%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">48</span><span class="st-bar"><i style="width:48%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+    </div>
+    <div class="talent">传球天赋 <b>S 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#29</div>
+    <div class="crown">👑</div>
+    <div class="name">加里·莱因克尔</div>
+    <div class="en">Gary Lineker</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>巴塞罗那</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">88<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">78</span><span class="st-bar"><i style="width:78%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">35</span><span class="st-bar"><i style="width:35%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">75</span><span class="st-bar"><i style="width:75%"></i></span></div>
+    </div>
+    <div class="talent">射门天赋 <b>A 级</b></div>
+  </div>
+<div class="card">
+    <div class="rank">#30</div>
+    <div class="crown">👑</div>
+    <div class="name">迈克尔·欧文</div>
+    <div class="en">Michael Owen</div>
+    <div class="meta">
+      <span class="pos">前锋</span>
+      <span class="sep">·</span>
+      <span>利物浦</span>
+      <span class="sep">·</span>
+      <span>英格兰</span>
+    </div>
+    <div class="ovr">87<span class="ovr-l">总评</span></div>
+    <div class="stats">
+      <div class="st"><span class="st-l">速度</span><span class="st-v">92</span><span class="st-bar"><i style="width:92%"></i></span></div>
+      <div class="st"><span class="st-l">射门</span><span class="st-v">88</span><span class="st-bar"><i style="width:88%"></i></span></div>
+      <div class="st"><span class="st-l">传球</span><span class="st-v">72</span><span class="st-bar"><i style="width:72%"></i></span></div>
+      <div class="st"><span class="st-l">盘带</span><span class="st-v">82</span><span class="st-bar"><i style="width:82%"></i></span></div>
+      <div class="st"><span class="st-l">防守</span><span class="st-v">35</span><span class="st-bar"><i style="width:35%"></i></span></div>
+      <div class="st"><span class="st-l">身体</span><span class="st-v">68</span><span class="st-bar"><i style="width:68%"></i></span></div>
+    </div>
+    <div class="talent">速度天赋 <b>A 级</b></div>
+  </div>
+  </div>
+  <footer>数据来源：FC26 数据集 + 手工整理 · 仅供个人娱乐</footer>
+</div>
+</body>
+</html>

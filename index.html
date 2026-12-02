@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>足球球星抽卡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 主页 ============ -->
+<div id="page-home" class="page active">
+  <header>
+    <div class="level-row">
+      <span class="level-num">Lv <span id="level">1</span></span>
+      <div class="level-bar"><div class="level-progress" id="levelProgress"></div></div>
+      <span class="level-progress-text" id="levelProgressText">0/10</span>
+    </div>
+    <h1 class="main-title">足球球星抽卡</h1>
+  </header>
+
+  <div class="packs-section">
+    <h2 class="section-title">我的卡包</h2>
+    <div class="pack-list" id="packList"></div>
+    <div class="empty-hint" id="emptyHint">
+      还没有卡包，去 <b>市场</b> 领取免费补给吧
+    </div>
+  </div>
+
+  <div class="draw-section">
+    <button class="draw-btn" id="drawBtn" disabled>单抽</button>
+    <button class="draw-btn draw-x10" id="drawX10" disabled>十连</button>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home">🏠 主页</button>
+    <button class="nav-btn" data-page="market">🏪 市场<span class="nav-dot market-dot"></span></button>
+    <button class="nav-btn" data-page="collection">📖 图鉴</button>
+    <button class="nav-btn" data-page="trophies">🏆 奖杯</button>
+  </nav>
+</div>
+
+<!-- ============ 市场 ============ -->
+<div id="page-market" class="page">
+  <header>
+    <h1 class="main-title">🏪 市场</h1>
+  </header>
+
+  <div class="market-section">
+    <h2 class="section-title">免费补给</h2>
+    <div class="supply-card">
+      <div class="supply-icon">⚽</div>
+      <div class="supply-info">
+        <div class="supply-name">综合卡包 · 十连</div>
+        <div class="supply-desc">每 5 分钟补给一次 · 含全部现役球员</div>
+      </div>
+      <button class="supply-btn" id="claimBasic" disabled>计算中</button>
+    </div>
+    <div class="supply-card top-supply">
+      <div class="supply-icon">🏆</div>
+      <div class="supply-info">
+        <div class="supply-name">顶级球员卡包 · 十连</div>
+        <div class="supply-desc">每 10 分钟补给一次 · 保底 SR 及以上</div>
+      </div>
+      <button class="supply-btn" id="claimTop" disabled>计算中</button>
+    </div>
+  </div>
+
+  <div class="market-section">
+    <h2 class="section-title">我的卡包库存</h2>
+    <div class="inventory-list" id="inventoryList"></div>
+  </div>
+
+  <div class="market-section">
+    <h2 class="section-title">规则说明</h2>
+    <ul class="rules-list">
+      <li>抽到卡牌累积进度：N +1 · R +2 · SR +5 · SSR +10 · UR +20</li>
+      <li>每 10 进度升 1 级；每次升级获得随机卡包 ×1 抽（五大联赛 / 欧美强队国家队）</li>
+      <li>整十级获得「混合卡包」×1 抽：该抽有 10% 概率出传奇球员</li>
+      <li>每 50 级获得「传奇卡包」×1 抽：必出历史传奇球员（SR 以上）</li>
+      <li>免费补给不叠加，领取后重新计时</li>
+    </ul>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-page="home">🏠 主页</button>
+    <button class="nav-btn active" data-page="market">🏪 市场</button>
+    <button class="nav-btn" data-page="collection">📖 图鉴</button>
+    <button class="nav-btn" data-page="trophies">🏆 奖杯</button>
+  </nav>
+</div>
+
+<!-- ============ 图鉴 ============ -->
+<div id="page-collection" class="page">
+  <header>
+    <h1 class="main-title">📖 图鉴</h1>
+  </header>
+
+  <div class="collection-stats">
+    <span id="collectedCount">已收录 0 张</span>
+    <button class="fav-link" id="favToggle">⭐ 收藏 0 张</button>
+  </div>
+
+  <div class="rarity-filter">
+    <button class="filter-btn active" data-rarity="all">全部</button>
+    <button class="filter-btn" data-rarity="N">N</button>
+    <button class="filter-btn" data-rarity="R">R</button>
+    <button class="filter-btn" data-rarity="SR">SR</button>
+    <button class="filter-btn" data-rarity="SSR">SSR</button>
+    <button class="filter-btn" data-rarity="UR">UR</button>
+    <button class="filter-btn" data-rarity="fav">⭐ 我的收藏</button>
+  </div>
+
+  <div class="select-filter">
+    <select id="filterLeague"><option value="all">全部联赛</option></select>
+    <select id="filterNation"><option value="all">全部国家队</option></select>
+    <select id="filterPosition">
+      <option value="all">全部位置</option>
+      <option value="ST">中锋 ST</option>
+      <option value="LW">左边锋 LW</option>
+      <option value="RW">右边锋 RW</option>
+      <option value="CAM">前腰 CAM</option>
+      <option value="CM">中前卫 CM</option>
+      <option value="CDM">后腰 CDM</option>
+      <option value="LM">左中场 LM</option>
+      <option value="RM">右中场 RM</option>
+      <option value="CB">中后卫 CB</option>
+      <option value="LB">左后卫 LB</option>
+      <option value="RB">右后卫 RB</option>
+      <option value="GK">门将 GK</option>
+    </select>
+  </div>
+
+  <div class="collection-grid" id="collectionGrid"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-page="home">🏠 主页</button>
+    <button class="nav-btn" data-page="market">🏪 市场<span class="nav-dot market-dot"></span></button>
+    <button class="nav-btn active" data-page="collection">📖 图鉴</button>
+    <button class="nav-btn" data-page="trophies">🏆 奖杯</button>
+  </nav>
+</div>
+
+<!-- ============ 奖杯 ============ -->
+<div id="page-trophies" class="page">
+  <header>
+    <h1 class="main-title">🏆 奖杯</h1>
+  </header>
+
+  <div class="trophies-progress">
+    已达成 <span id="trophiesDone">0</span> / <span id="trophiesTotal">0</span> 个阶段
+  </div>
+
+  <div class="trophies-grid" id="trophiesGrid"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-page="home">🏠 主页</button>
+    <button class="nav-btn" data-page="market">🏪 市场<span class="nav-dot market-dot"></span></button>
+    <button class="nav-btn" data-page="collection">📖 图鉴</button>
+    <button class="nav-btn active" data-page="trophies">🏆 奖杯</button>
+  </nav>
+</div>
+
+<!-- ============ 开包动画 ============ -->
+<div id="packModal" class="modal hidden">
+  <div class="pack-animation">
+    <div class="pack-box" id="packBox">
+      <div class="pack-face">
+        <span class="pack-title" id="packEmoji">⚽</span>
+        <span class="pack-sub" id="packSub">综合卡包</span>
+      </div>
+      <div class="pack-spark"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 卡片结果 ============ -->
+<div id="cardModal" class="modal hidden">
+  <div class="card-result">
+    <div class="reveal-counter" id="revealCounter"></div>
+    <div class="card-slot" id="cardSlot"></div>
+    <div class="card-actions">
+      <button class="btn-collect" id="collectBtn">🤍 收藏</button>
+      <button class="btn-next" id="nextBtn">下一张</button>
+      <button class="btn-close" id="closeBtn">收下</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 卡片详情 ============ -->
+<div id="cardDetailModal" class="modal hidden">
+  <div class="card-detail-content">
+    <div class="big-card" id="bigCard"></div>
+    <button class="btn-close-detail" id="closeDetailBtn">关闭</button>
+  </div>
+</div>
+
+<!-- ============ 提示 ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="players.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
