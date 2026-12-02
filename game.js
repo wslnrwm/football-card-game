@@ -309,6 +309,10 @@ const NATION_LABELS = {
   'United States': '美国', 'Uzbekistan': '乌兹别克斯坦', 'Vanuatu': '瓦努阿图',
   'Venezuela': '委内瑞拉', 'Wales': '威尔士', 'Yemen': '也门', 'Zambia': '赞比亚',
   'Zimbabwe': '津巴布韦',
+  // 传奇球员数据中已是中文国籍，补自映射保证全覆盖
+  '巴西': '巴西', '阿根廷': '阿根廷', '荷兰': '荷兰', '德国': '德国',
+  '西班牙': '西班牙', '葡萄牙': '葡萄牙', '法国': '法国', '意大利': '意大利',
+  '墨西哥': '墨西哥', '英格兰': '英格兰', '威尔士': '威尔士',
 };
 function lgLabel(lg) { return LEAGUE_LABELS[lg] || lg; }
 function nationLabel(nt) { return NATION_LABELS[nt] || nt; }
@@ -787,10 +791,13 @@ const STAT_LABELS = { pace: '速度', shooting: '射门', passing: '传球', dri
 function renderCardHTML(card) {
   const img = card.image ? `players/images/${card.image}` : '';
   const ph = card.is_legend ? '👑' : '⚽';
+  const isGK = card.position === 'GK' && !!card.gk;
   let stats = '';
-  for (const [k, label] of Object.entries(STAT_LABELS)) {
-    const v = card.stats[k];
-    stats += `<div class="stat-item"><span class="stat-name">${label}</span><span class="stat-val${v >= 85 ? ' high' : ''}">${v}</span></div>`;
+  if (!isGK) {
+    for (const [k, label] of Object.entries(STAT_LABELS)) {
+      const v = card.stats[k];
+      stats += `<div class="stat-item"><span class="stat-name">${label}</span><span class="stat-val${v >= 85 ? ' high' : ''}">${v}</span></div>`;
+    }
   }
   let tag = '';
   if (card.version === 'prime') tag = '<div class="card-version-tag prime">巅峰版</div>';
@@ -822,7 +829,6 @@ function renderCardHTML(card) {
          </div>
        </div>`
     : '';
-
   return `
     <div class="${cls}">
       <div class="card-shine"></div>
@@ -836,9 +842,9 @@ function renderCardHTML(card) {
       <div class="card-info">
         <div class="card-name">${card.name}</div>
         <div class="card-meta"><span>${card.position}</span><span>${clubLabel(card.club)}</span></div>
-        <div class="card-meta"><span>${card.nationality}${ageStr}</span></div>
+        <div class="card-meta"><span>${nationLabel(card.nationality)}${ageStr}</span></div>
         <div class="card-overall${card.overall >= 85 ? ' high' : ''}">${card.overall}</div>
-        <div class="card-stats">${stats}</div>
+        ${isGK ? '' : `<div class="card-stats">${stats}</div>`}
         ${gkStats}
         <div class="card-talent">${card.talent.name} · <span class="talent-level">${card.talent.level}级</span></div>
       </div>
