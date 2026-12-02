@@ -313,6 +313,20 @@ header {
   background: rgba(255,255,255,0.05);
   border-radius: 4px;
 }
+/* 门将专属守门数据 */
+.card-gk { margin-top: 8px; }
+.card-gk .gk-title {
+  font-size: 10px;
+  color: #7fe0a8;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.card-gk .gk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  font-size: 11px;
+}
 .stat-name { color: rgba(255,255,255,0.6); }
 .stat-val { font-weight: 700; }
 .stat-val.high { color: #f6d365; }
