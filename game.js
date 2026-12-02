@@ -902,6 +902,9 @@ function renderCollection() {
       if (c.version !== 'prime') return false;
     } else if (currentFilter === 'legend') {
       if (!c.is_legend) return false;
+    } else if (currentFilter === 'UR') {
+      // 巅峰卡虽为 UR 品质，但只在「巅峰版」分类中展示
+      if (c.rarity !== 'UR' || c.version === 'prime') return false;
     } else if (currentFilter !== 'all' && c.rarity !== currentFilter) return false;
     if (fl !== 'all' && c.league !== fl) return false;
     if (fn !== 'all' && c.nationality !== fn) return false;
