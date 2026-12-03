@@ -133,6 +133,12 @@
     <button class="filter-btn" data-rarity="fav">⭐ 我的收藏</button>
   </div>
 
+  <div class="ssr-filter" id="ssrFilter" style="display:none">
+    <button class="filter-btn active" data-ssr="all">全部 SSR</button>
+    <button class="filter-btn" data-ssr="current">现役卡</button>
+    <button class="filter-btn" data-ssr="prime">普通巅峰卡</button>
+  </div>
+
   <div class="select-filter">
     <select id="filterLeague"><option value="all">全部联赛</option></select>
     <select id="filterNation"><option value="all">全部国家队</option></select>
@@ -150,6 +156,16 @@
       <option value="LB">左后卫 LB</option>
       <option value="RB">右后卫 RB</option>
       <option value="GK">门将 GK</option>
+    </select>
+  </div>
+
+  <div class="sort-row">
+    <span class="sort-label">排序</span>
+    <select id="filterSort">
+      <option value="time-desc">按时间 · 最近获得</option>
+      <option value="time-asc">按时间 · 最早获得</option>
+      <option value="ovr-desc">按评分 · 高到低</option>
+      <option value="ovr-asc">按评分 · 低到高</option>
     </select>
   </div>
 
@@ -213,7 +229,10 @@
 <div id="cardDetailModal" class="modal hidden">
   <div class="card-detail-content">
     <div class="big-card" id="bigCard"></div>
-    <button class="btn-close-detail" id="closeDetailBtn">关闭</button>
+    <div class="card-detail-actions">
+      <button class="btn-detail-collect" id="detailCollectBtn">🤍 收藏</button>
+      <button class="btn-close-detail" id="closeDetailBtn">关闭</button>
+    </div>
   </div>
 </div>
 

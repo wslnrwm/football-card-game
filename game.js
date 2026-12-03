@@ -43,6 +43,7 @@ let state = {
   maxNStreak: 0,
   nStreak: 0,
   collected: [],
+  collectedAt: {},
   favorited: [],
   inventory: { basic: 0, top: 0, legend: 0, mixed: 0, league: {}, nation: {} },
   claims: { basic: 0, top: 0 },
@@ -69,6 +70,8 @@ if (window.LEGEND_IMAGES) {
 let CARD_MAP = new Map();
 let COLLECTION_VIEW = [];
 let currentFilter = 'all';
+let currentSSRFilter = 'all';
+let DETAIL_CARD = null;
 let tickTimer = null;
 
 // ---------- 初始化索引 ----------
@@ -79,21 +82,28 @@ function buildIndex() {
 }
 
 // ---------- 卡池 ----------
-function getPool(key) {
+function getPool(key, unownedOnly) {
   if (!window.PLAYERS) return [];
-  if (key === 'basic') return window.PLAYERS.filter(p => !p.is_legend);
-  if (key === 'top') return window.PLAYERS.filter(p => !p.is_legend && ['SR', 'SSR', 'UR'].includes(p.rarity));
-  if (key === 'legend') return window.PLAYERS.filter(p => p.is_legend);
-  if (key === 'mixed') return window.PLAYERS.filter(p => !p.is_legend || p.is_legend);
-  if (key.startsWith('league:')) {
+  let pool;
+  if (key === 'basic') pool = window.PLAYERS.filter(p => !p.is_legend);
+  else if (key === 'top') pool = window.PLAYERS.filter(p => !p.is_legend && ['SR', 'SSR', 'UR'].includes(p.rarity));
+  else if (key === 'legend') pool = window.PLAYERS.filter(p => p.is_legend);
+  else if (key === 'mixed') pool = window.PLAYERS;
+  else if (key.startsWith('league:')) {
     const lg = key.slice(7);
-    return window.PLAYERS.filter(p => !p.is_legend && p.league === lg);
-  }
-  if (key.startsWith('nation:')) {
+    pool = window.PLAYERS.filter(p => !p.is_legend && p.league === lg);
+  } else if (key.startsWith('nation:')) {
     const nt = key.slice(7);
-    return window.PLAYERS.filter(p => !p.is_legend && p.nationality === nt);
+    pool = window.PLAYERS.filter(p => !p.is_legend && p.nationality === nt);
+  } else {
+    pool = [];
   }
-  return [];
+  // 已收录的卡不再进入卡池，保证抽到的卡永不重复
+  if (unownedOnly && pool.length) {
+    const owned = new Set(state.collected.map(String));
+    pool = pool.filter(p => !owned.has(String(p.id)));
+  }
+  return pool;
 }
 
 // 按概率抽稀有度
@@ -108,29 +118,37 @@ function rollRarity(rates) {
 }
 
 // 从池中按概率抽一张
+const RARITY_ORDER = ['N', 'R', 'SR', 'SSR', 'UR'];
 function pickByRates(pool, rates) {
   if (!pool.length) return null;
-  const order = ['UR', 'SSR', 'SR', 'R', 'N'];
-  let rarity = rollRarity(rates);
-  // 没有该稀有度就按顺序降级/升级兜底
+  const rarity = rollRarity(rates);
   let candidates = pool.filter(p => p.rarity === rarity);
+  // 该稀有度已无未收集卡牌时，优先在相邻稀有度中找替代
   if (!candidates.length) {
-    for (const r of order) {
-      const c = pool.filter(p => p.rarity === r);
-      if (c.length) { candidates = c; break; }
+    const idx = RARITY_ORDER.indexOf(rarity);
+    for (let d = 1; d < RARITY_ORDER.length && !candidates.length; d++) {
+      for (const j of [idx - d, idx + d]) {
+        if (j < 0 || j >= RARITY_ORDER.length) continue;
+        candidates = pool.filter(p => p.rarity === RARITY_ORDER[j]);
+        if (candidates.length) break;
+      }
     }
   }
+  if (!candidates.length) candidates = pool;
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 function drawOneFrom(key) {
   if (key === 'mixed') {
-    if (Math.random() < 0.10) return pickByRates(getPool('legend'), RATES.legend);
-    return pickByRates(getPool('top'), RATES.top);
+    if (Math.random() < 0.10) {
+      const legend = pickByRates(getPool('legend', true), RATES.legend);
+      if (legend) return legend;
+    }
+    return pickByRates(getPool('top', true), RATES.top);
   }
-  if (key === 'top') return pickByRates(getPool('top'), RATES.top);
-  if (key === 'legend') return pickByRates(getPool('legend'), RATES.legend);
-  return pickByRates(getPool(key), RATES.basic);
+  if (key === 'top') return pickByRates(getPool('top', true), RATES.top);
+  if (key === 'legend') return pickByRates(getPool('legend', true), RATES.legend);
+  return pickByRates(getPool(key, true), RATES.basic);
 }
 
 // ---------- 卡包消耗 ----------
@@ -188,6 +206,7 @@ function loadState() {
     // 清理已从卡池移除的旧卡 id，避免图鉴数量虚高
     state.collected = (state.collected || []).filter(id => CARD_MAP.has(String(id)));
     state.favorited = (state.favorited || []).filter(id => CARD_MAP.has(String(id)));
+    if (!state.collectedAt || typeof state.collectedAt !== 'object') state.collectedAt = {};
   } catch (e) {}
 }
 
@@ -709,13 +728,16 @@ function startDraw(count) {
   if (!getPool(key).length) { showToast('该卡包暂无球员数据'); return; }
   if (!consumePack(key, count)) { showToast('卡包次数不足'); return; }
 
-  state.totalDraws += count;
   const cards = [];
   for (let i = 0; i < count; i++) {
     const c = drawOneFrom(key);
     if (!c) break;
     cards.push(c);
-    if (!state.collected.includes(c.id)) state.collected.push(c.id);
+    state.totalDraws++;
+    if (!state.collected.includes(c.id)) {
+      state.collected.push(c.id);
+      state.collectedAt[String(c.id)] = Date.now() + i;
+    }
     // 非酋连击统计
     if (c.rarity === 'N') {
       state.nStreak++;
@@ -725,12 +747,18 @@ function startDraw(count) {
     }
     addProgress(c);
   }
+  // 卡池已全部收录：把没抽掉的次数退回
+  if (cards.length < count) {
+    addPack(key, count - cards.length);
+    showToast(`该卡包球员已全部集齐，退回 ${count - cards.length} 次`);
+  }
   saveState();
   renderPackList();
 
+  if (!cards.length) return;
   state.currentCards = cards;
   state.packIndex = 0;
-  playPackAnimation(key, count, () => showCardResult());
+  playPackAnimation(key, cards.length, () => showCardResult());
 }
 
 function playPackAnimation(key, count, done) {
@@ -898,6 +926,14 @@ function renderCollection() {
   const fn = nationSel ? nationSel.value : 'all';
   const fp = document.getElementById('filterPosition')?.value || 'all';
 
+  // SSR 子分类只在 SSR 分类下显示
+  const ssrRow = document.getElementById('ssrFilter');
+  if (ssrRow) {
+    ssrRow.style.display = currentFilter === 'SSR' ? 'flex' : 'none';
+    ssrRow.querySelectorAll('.filter-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.ssr === currentSSRFilter));
+  }
+
   COLLECTION_VIEW = owned.filter(c => {
     if (currentFilter === 'fav') {
       if (!state.favorited.includes(c.id)) return false;
@@ -909,12 +945,28 @@ function renderCollection() {
     } else if (currentFilter === 'UR') {
       // 巅峰卡与传奇卡虽为 UR 品质，但只在各自分类中展示
       if (c.rarity !== 'UR' || c.version === 'prime' || c.is_legend) return false;
+    } else if (currentFilter === 'SSR') {
+      if (c.rarity !== 'SSR') return false;
+      if (currentSSRFilter === 'current' && c.version === 'prime') return false;
+      if (currentSSRFilter === 'prime' && !(c.version === 'prime' && !c.elite)) return false;
     } else if (currentFilter !== 'all' && c.rarity !== currentFilter) return false;
     if (fl !== 'all' && c.league !== fl) return false;
     if (fn !== 'all' && c.nationality !== fn) return false;
     if (fp !== 'all' && c.position !== fp) return false;
     return true;
   });
+
+  // 排序：时间（兼容旧存档，无记录时用收录顺序）或评分
+  const sortVal = document.getElementById('filterSort')?.value || 'time-desc';
+  const idxMap = new Map(state.collected.map((id, i) => [String(id), i]));
+  const timeOf = c => {
+    const t = state.collectedAt[String(c.id)];
+    return typeof t === 'number' ? t : (idxMap.get(String(c.id)) || 0);
+  };
+  if (sortVal === 'time-asc') COLLECTION_VIEW.sort((a, b) => timeOf(a) - timeOf(b));
+  else if (sortVal === 'ovr-desc') COLLECTION_VIEW.sort((a, b) => b.overall - a.overall || timeOf(b) - timeOf(a));
+  else if (sortVal === 'ovr-asc') COLLECTION_VIEW.sort((a, b) => a.overall - b.overall || timeOf(b) - timeOf(a));
+  else COLLECTION_VIEW.sort((a, b) => timeOf(b) - timeOf(a));
 
   if (!COLLECTION_VIEW.length) {
     grid.innerHTML = `<div class="grid-empty">没有符合筛选条件的卡片</div>`;
@@ -950,9 +1002,26 @@ function rarityColor(r) {
   return { UR: '#ff00ff', SSR: '#ffd700', SR: '#9966ff', R: '#4488ff', N: '#999' }[r] || '#fff';
 }
 
+function toggleFavorite(card) {
+  if (!card) return;
+  const i = state.favorited.indexOf(card.id);
+  if (i >= 0) state.favorited.splice(i, 1); else state.favorited.push(card.id);
+  saveState();
+}
+
+function updateDetailFavBtn() {
+  const btn = document.getElementById('detailCollectBtn');
+  if (!btn || !DETAIL_CARD) return;
+  const fav = state.favorited.includes(DETAIL_CARD.id);
+  btn.textContent = fav ? '❤️ 已收藏' : '🤍 收藏';
+  btn.classList.toggle('collected', fav);
+}
+
 function showCardDetail(card) {
   if (!card) return;
+  DETAIL_CARD = card;
   document.getElementById('bigCard').innerHTML = renderCardHTML(card);
+  updateDetailFavBtn();
   document.getElementById('cardDetailModal').classList.remove('hidden');
 }
 
@@ -1150,9 +1219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('collectBtn').addEventListener('click', () => {
     const card = state.currentCards[state.packIndex];
     if (!card) return;
-    const i = state.favorited.indexOf(card.id);
-    if (i >= 0) state.favorited.splice(i, 1); else state.favorited.push(card.id);
-    saveState();
+    toggleFavorite(card);
     const btn = document.getElementById('collectBtn');
     const fav = state.favorited.includes(card.id);
     btn.textContent = fav ? '❤️ 已收藏' : '🤍 收藏';
@@ -1171,19 +1238,29 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPackList();
   });
 
-  document.querySelectorAll('.filter-btn').forEach(btn => {
+  document.querySelectorAll('.rarity-filter .filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       currentFilter = btn.dataset.rarity;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.rarity-filter .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
       renderCollection();
     });
   });
+
+  document.querySelectorAll('#ssrFilter .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentSSRFilter = btn.dataset.ssr;
+      renderCollection();
+    });
+  });
+
+  const sortSel = document.getElementById('filterSort');
+  if (sortSel) sortSel.addEventListener('change', renderCollection);
 
   const favLink = document.getElementById('favToggle');
   if (favLink) {
     favLink.addEventListener('click', () => {
       currentFilter = 'fav';
-      document.querySelectorAll('.filter-btn').forEach(b =>
+      document.querySelectorAll('.rarity-filter .filter-btn').forEach(b =>
         b.classList.toggle('active', b.dataset.rarity === 'fav'));
       renderCollection();
     });
@@ -1196,6 +1273,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('claimBasic').addEventListener('click', () => claimSupply('basic'));
   document.getElementById('claimTop').addEventListener('click', () => claimSupply('top'));
+
+  document.getElementById('detailCollectBtn').addEventListener('click', () => {
+    toggleFavorite(DETAIL_CARD);
+    updateDetailFavBtn();
+    renderCollection();
+  });
 
   document.getElementById('closeDetailBtn').addEventListener('click', () => {
     document.getElementById('cardDetailModal').classList.add('hidden');
